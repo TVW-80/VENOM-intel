@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "labCidrs": ["10.10.0.0/16", "192.168.56.0/24"],
+  "verifiedDomains": [],
+  "policy": {
+    "verificationMaxAgeDays": 30,
+    "minPrefixV4": 16,
+    "minPrefixV6": 48
+  }
+}

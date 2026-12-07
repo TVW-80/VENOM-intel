@@ -1,0 +1,19 @@
+{
+  "name": "venom",
+  "version": "0.1.0",
+  "description": "V.E.N.O.M — Validated Emulation & Network Offense Modeling. Authorized, scope-locked adversary emulation companion to F.A.N.G.S.",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "venom": "bin/venom.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "check:boundaries": "node tools/check-boundaries.mjs",
+    "gates": "npm run check:boundaries && npm test"
+  }
+}

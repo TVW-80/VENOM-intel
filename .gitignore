@@ -1,0 +1,4 @@
+node_modules/
+.venom/
+venom.scope.json
+*.tmp-*

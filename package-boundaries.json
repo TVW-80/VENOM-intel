@@ -1,0 +1,14 @@
+{
+  "groups": {
+    "scope": {
+      "description": "Scope Guard — the authorized-by-construction chokepoint. Pure modules only: no I/O, no clock, no network.",
+      "modules": [
+        "src/scope/ip.js",
+        "src/scope/domain.js",
+        "src/scope/scopeConfig.js",
+        "src/scope/scopeGuard.js"
+      ],
+      "mayImport": ["scope"]
+    }
+  }
+}
