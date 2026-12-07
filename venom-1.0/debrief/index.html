@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V.E.N.O.M — Brief</title>
+<meta name="description" content="V.E.N.O.M — Validated Emulation & Network Offense Modeling. The authorized, scope-locked adversary-emulation companion to F.A.N.G.S.">
+<link rel="icon" href="../media/venom-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06070b; --panel:rgba(16,17,24,.66); --line:rgba(170,176,189,.18);
+    --chrome:#e7eaf0; --chrome-2:#aab0bd; --chrome-dim:#7c8498;
+    --red:#ff2b3a; --red-2:#c2001a; --magenta:#ff2f9a;
+    --ink:#d7dbe3; --mute:#7c8498;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Share Tech Mono",ui-monospace,monospace;line-height:1.7}
+  #rain{position:fixed;inset:0;z-index:0;opacity:.24}
+  .classbar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;gap:12px;
+    font-size:11px;letter-spacing:.2em;color:var(--chrome-2);background:rgba(6,7,11,.92);padding:7px 14px;border-bottom:1px solid var(--line)}
+  .classbar b{color:var(--red)} .classbar .red{color:var(--red)}
+  .page{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:54px 20px 80px}
+  .hero{text-align:center;padding:26px 0 10px}
+  .hero .logo{width:min(200px,50vw);aspect-ratio:1264/1568;margin:0 auto 10px;
+    background:url("../media/venom-logo.png") center/contain no-repeat;
+    filter:drop-shadow(0 0 22px rgba(255,43,58,.26)) drop-shadow(0 0 48px rgba(255,47,154,.16))}
+  h1{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(34px,8vw,66px);letter-spacing:.12em;
+    background:linear-gradient(180deg,#f4f7fb,#b9bfca 52%,#8d94a4);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,43,58,.4))}
+  .hero .ex{color:var(--chrome-2);letter-spacing:.3em;text-transform:uppercase;font-size:clamp(10px,2vw,13px);margin-top:10px}
+  .hero .pair{color:var(--ink);max-width:620px;margin:16px auto 0;font-size:15px}
+  .hero .pair .hot{color:var(--red)} .hero .pair .au{color:var(--magenta)}
+  .back{display:inline-block;margin-top:18px;color:var(--chrome-2);text-decoration:none;font-size:12px;letter-spacing:.2em;border:1px solid var(--line);padding:7px 14px;border-radius:2px}
+  .back:hover{border-color:var(--red);color:var(--red)}
+  section{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);
+    border-radius:4px;padding:22px 22px 24px;backdrop-filter:blur(3px)}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.22em;color:#0a0b10;
+    background:linear-gradient(180deg,#e7eaf0,#aab0bd);padding:3px 10px;border-radius:2px;margin-bottom:12px}
+  h2{font-family:"Orbitron",sans-serif;font-weight:700;color:var(--chrome);font-size:clamp(18px,3.6vw,24px);letter-spacing:.04em;margin-bottom:10px}
+  p{margin:10px 0;color:#cfd4de}
+  b{color:var(--chrome-2)} .g{color:var(--red)} .r{color:var(--red)}
+  ul{list-style:none;margin:12px 0}
+  li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed rgba(170,176,189,.12)}
+  li:last-child{border-bottom:0}
+  li::before{content:"\25B8";position:absolute;left:2px;color:var(--red)}
+  li .cap{color:var(--chrome);font-weight:700}
+  .status{font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+  .warn{border-left-color:var(--magenta)}
+  .warn h2{color:var(--magenta)}
+  .foot{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.14em;padding:30px 16px 10px}
+  .foot b{color:var(--chrome-2)}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="classbar">
+  <span>TOP SECRET // <b>AUTHORIZED EMULATION</b> // SCOPE-LOCKED</span>
+  <span class="red">IN DEVELOPMENT</span>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <div class="logo" role="img" aria-label="V.E.N.O.M logo"></div>
+    <h1>V.E.N.O.M</h1>
+    <div class="ex">Validated Emulation &amp; Network Offense Modeling</div>
+    <p class="pair"><span class="hot">Fangs deliver venom.</span> The authorized, scope-locked adversary-emulation half of the Ananzi series &mdash; the half that proves your detections actually fire. <span class="au">Authorized by construction.</span></p>
+    <a class="back" href="../">&#9664; BACK TO ENTRY</a>
+  </div>
+
+  <section>
+    <span class="tag">00 // CONCEPT</span>
+    <h2>What V.E.N.O.M is</h2>
+    <p>F.A.N.G.S watches the internet attack a regional honeypot in real time and explains every event twice &mdash; once in plain language, once in MITRE ATT&amp;CK terms. It answers <span class="g">&ldquo;what happened to us?&rdquo;</span></p>
+    <p>V.E.N.O.M answers the next two questions: <span class="g">&ldquo;what would they do next?&rdquo;</span> and <span class="g">&ldquo;would we even see it?&rdquo;</span> It turns the live intel F.A.N.G.S collects into an authorized emulation plan, runs it only inside a verified-owned lab, and scores whether your own detections caught it.</p>
+    <p class="status">Status: in development &middot; this page is the design brief, not a shipped product.</p>
+  </section>
+
+  <section>
+    <span class="tag">01 // THE LOOP</span>
+    <h2>Real intel in, proven defense out</h2>
+    <p>Every other tool <b>displays</b> threat data and discards it. The pairing closes the loop:</p>
+    <ul>
+      <li><span class="cap">Observe</span> &mdash; F.A.N.G.S captures real attacks against the honeypot and stores them.</li>
+      <li><span class="cap">Plan</span> &mdash; V.E.N.O.M turns an observed technique (or a new KEV CVE) into an emulation plan mapped to public, curated test content.</li>
+      <li><span class="cap">Prove</span> &mdash; it runs that plan <span class="g">only inside a scope-verified lab</span> and scores what your Sigma / Suricata detections actually caught.</li>
+      <li><span class="cap">Close the gap</span> &mdash; every miss becomes a drafted detection and a line in the report.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="tag">02 // FOUNDATION</span>
+    <h2>Authorized by construction</h2>
+    <p>Before a single capability exists, V.E.N.O.M is built around a <span class="g">scope guard</span>: a pure, heavily-tested module that is the one chokepoint every action must pass. It allows only targets you have <b>proven you own</b> &mdash; declared lab ranges and domains verified by a DNS&nbsp;TXT record &mdash; and refuses everything else <b>in code, not by policy</b>. Default deny. Fail closed. Every decision is logged.</p>
+    <p>That is the whole ethos: offense is permitted <span class="g">only inside a verified scope</span>, and the tool makes it impossible to point anywhere else.</p>
+  </section>
+
+  <section>
+    <span class="tag">03 // PLANNED CAPABILITIES</span>
+    <h2>The roadmap</h2>
+    <ul>
+      <li><span class="cap">Scope Guard</span> &mdash; the authorized-by-construction gate. Built first.</li>
+      <li><span class="cap">&ldquo;Would we see it?&rdquo;</span> &mdash; map each KEV CVE to ATT&amp;CK, then to your coverage: detected / blind / partial.</li>
+      <li><span class="cap">Next-Move Predictor</span> &mdash; technique-transition stats from captured honeypot sessions (leads, not attribution).</li>
+      <li><span class="cap">Attacker Voice</span> &mdash; a third popup view: what they were after, their likely next move, what would have stopped them.</li>
+      <li><span class="cap">Emulation Studio</span> &mdash; intel &rarr; an Atomic Red Team plan &rarr; scoped lab run &rarr; detection scored.</li>
+      <li><span class="cap">Engagement Planner</span> &mdash; rules of engagement, scope docs, a deconfliction log, a PTES-style report with CVSS findings.</li>
+      <li><span class="cap">Lab Range Launcher</span> &mdash; one-click vulnerable-by-design targets, only inside the verified scope.</li>
+      <li><span class="cap">Inverted Pyramid of Pain</span> &mdash; for each detection, how cheaply an attacker evades it.</li>
+      <li><span class="cap">Ghost Arcs</span> &mdash; your own emulation drawn on the globe beside the live threat picture.</li>
+    </ul>
+  </section>
+
+  <section class="warn">
+    <span class="tag">04 // THE RULE</span>
+    <h2>Honest by construction &middot; defensive by intent</h2>
+    <p>V.E.N.O.M is a <b>defensive, purple-team</b> tool. It never shows precision the data can&rsquo;t support; correlation is a labeled lead, not attribution. All offensive action is <span class="r">authorized, scope-locked, and lab-only</span>, and its attack content comes from curated public frameworks &mdash; never hand-rolled exploits.</p>
+    <p class="status">For educational and authorized security testing only. Always operate inside environments you own or have explicit written permission to test. Never use against systems you are not authorized to touch.</p>
+  </section>
+
+  <div class="foot">
+    A companion to <b>F.A.N.G.S</b> &middot; the Ananzi series &middot; <b>Ananzi</b> intelligence platform
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('rain'),x=c.getContext('2d');let cols,drops,fs=16;
+function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/fs);drops=Array(cols).fill(0).map(()=>Math.random()*-40)}
+size();addEventListener('resize',size);
+function draw(){x.fillStyle='rgba(6,7,11,.12)';x.fillRect(0,0,c.width,c.height);x.font=fs+'px "Share Tech Mono",monospace';
+  for(let i=0;i<cols;i++){const y=drops[i]*fs;x.fillStyle=Math.random()<.016?'rgba(255,43,58,.8)':'rgba(170,180,200,'+(0.16+Math.random()*0.36)+')';
+    x.fillText(Math.random()<.5?'0':'1',i*fs,y);if(y>c.height&&Math.random()>.975)drops[i]=Math.random()*-20;drops[i]++}
+  requestAnimationFrame(draw)}
+draw();
+</script>
+</body>
+</html>

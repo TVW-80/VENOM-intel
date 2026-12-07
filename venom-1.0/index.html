@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V.E.N.O.M</title>
+<meta name="description" content="V.E.N.O.M — Validated Emulation & Network Offense Modeling. The authorized-emulation companion to F.A.N.G.S.">
+<link rel="icon" href="media/venom-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06070b; --panel:rgba(16,17,24,.72);
+    --chrome:#e7eaf0; --chrome-2:#aab0bd; --chrome-dim:#7c8498;
+    --red:#ff2b3a; --red-2:#c2001a; --magenta:#ff2f9a;
+    --ink:#d7dbe3; --mute:#7c8498; --line:rgba(170,176,189,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Share Tech Mono",ui-monospace,monospace;overflow:hidden;position:relative}
+  #rain{position:fixed;inset:0;z-index:0;opacity:.5}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 70% 60% at 50% 42%, transparent 38%, rgba(6,7,11,.9) 100%)}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
+  .classbar{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;
+    font-size:11px;letter-spacing:.22em;color:var(--chrome-2);background:linear-gradient(180deg,rgba(20,22,30,.9),transparent);
+    padding:8px 14px;border-bottom:1px solid var(--line)}
+  .classbar b{color:var(--red)}
+  .logo{width:min(300px,62vw);aspect-ratio:1264/1568;
+    background:url("media/venom-logo.png") center/contain no-repeat;
+    filter:drop-shadow(0 0 26px rgba(255,43,58,.28)) drop-shadow(0 0 60px rgba(255,47,154,.18));
+    margin-bottom:4px;animation:rise .9s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  h1{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(42px,9vw,104px);letter-spacing:.14em;line-height:1;
+    background:linear-gradient(180deg,#f4f7fb,#b9bfca 52%,#8d94a4);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(255,43,58,.4)) drop-shadow(0 2px 2px rgba(0,0,0,.6));margin-top:4px}
+  .expand{font-size:clamp(11px,2.1vw,15px);letter-spacing:.34em;text-transform:uppercase;color:var(--chrome-2);margin-top:14px}
+  .expand b{color:var(--chrome)} .expand .amp{color:var(--red)}
+  .tag{margin-top:18px;max-width:560px;color:var(--ink);font-size:clamp(13px,2.4vw,16px);line-height:1.6}
+  .tag .hot{color:var(--red)} .tag .au{color:var(--magenta)}
+  .enter{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-family:"Orbitron",sans-serif;font-weight:700;letter-spacing:.2em;
+    text-decoration:none;color:#fff;background:linear-gradient(180deg,var(--red),var(--red-2));
+    padding:13px 26px;border-radius:2px;font-size:14px;box-shadow:0 0 22px rgba(255,43,58,.4);transition:transform .15s,box-shadow .15s}
+  .enter:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(255,43,58,.7)}
+  .foot{position:fixed;bottom:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.14em;color:var(--mute);padding:10px 14px}
+  .foot b{color:var(--chrome-2)} .foot .dev{color:var(--red)}
+  @media (max-width:520px){.classbar .r{display:none}.foot{justify-content:center}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="vignette"></div>
+
+<div class="classbar">
+  <span>// AUTHORIZED EMULATION &mdash; <b>SCOPE-LOCKED</b></span>
+  <span class="r">ACCESS GRANTED</span>
+</div>
+
+<main class="wrap">
+  <div class="logo" role="img" aria-label="V.E.N.O.M logo — a chrome cybernetic spider-skull"></div>
+  <h1>V.E.N.O.M</h1>
+  <div class="expand"><b>V</b>alidated <b>E</b>mulation <span class="amp">&amp;</span> <b>N</b>etwork <b>O</b>ffense <b>M</b>odeling</div>
+  <p class="tag"><span class="hot">Fangs deliver venom.</span> F.A.N.G.S shows what attackers did to you &mdash; V.E.N.O.M shows what they&rsquo;d do next, and whether you&rsquo;d catch it. <span class="au">Authorized by construction.</span></p>
+  <a class="enter" href="debrief/">ENTER THE BRIEF &#9654;</a>
+</main>
+
+<div class="foot">
+  <span>A companion to <b>F.A.N.G.S</b> &middot; the Ananzi series</span>
+  <span class="dev">// STATUS: IN DEVELOPMENT</span>
+</div>
+
+<script>
+const c=document.getElementById('rain'),x=c.getContext('2d');let cols,drops,fs=16;
+function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/fs);drops=Array(cols).fill(0).map(()=>Math.random()*-40)}
+size();addEventListener('resize',size);
+function draw(){
+  x.fillStyle='rgba(6,7,11,.10)';x.fillRect(0,0,c.width,c.height);x.font=fs+'px "Share Tech Mono",monospace';
+  for(let i=0;i<cols;i++){const y=drops[i]*fs;
+    x.fillStyle=Math.random()<.02?'rgba(255,43,58,.85)':'rgba(170,180,200,'+(0.18+Math.random()*0.42)+')';
+    x.fillText(Math.random()<.5?'0':'1',i*fs,y);
+    if(y>c.height&&Math.random()>.975)drops[i]=Math.random()*-20;drops[i]++}
+  requestAnimationFrame(draw)}
+draw();
+</script>
+</body>
+</html>
